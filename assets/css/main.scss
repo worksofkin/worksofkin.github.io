@@ -71,3 +71,9 @@
   background: rgba(0, 0, 0, 0.55); /* Slightly darker when hovering */
 }
 
+body,
+h1, h2, h3, h4, h5, h6,
+.masthead__menu-item,
+.archive__item-title {
+  font-family: "Inconsolata", monospace !important;
+}
