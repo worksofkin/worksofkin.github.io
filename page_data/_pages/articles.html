@@ -1,7 +1,7 @@
 ---
 layout: archive
 title: 
-permalink: /kin/
+permalink: /articles/
 author_profile: true
 ---
 
@@ -11,6 +11,7 @@ author_profile: true
 
 {% endif %}
 
-{% for post in site.kin reversed %}
-  {% include archive-single-talk.html %}
+{% for post in site.articles reversed %}
+  {% include archive-single.html %}
 {% endfor %}
+

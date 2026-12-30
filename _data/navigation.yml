@@ -10,5 +10,11 @@
 main:
 
 
+  - title: "main"
+    url:   
+
   - title: "kin"
     url: /kin/    
+
+  - title: "articles"
+    url: /articles/     
