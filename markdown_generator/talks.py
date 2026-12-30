@@ -1,13 +1,13 @@
 #!/usr/bin/env python
 # coding: utf-8
 
-# Talks markdown generator for academicpages
+# kin markdown generator for academicpages
 #
-# Takes a TSV or CSV of talks with metadata and converts them for use with
+# Takes a TSV or CSV of kin with metadata and converts them for use with
 # the academicpages GitHub Pages template.
-# Usage: python3 talks.py talks.tsv
-#        python3 talks.py talks.csv
-#        python3 talks.py talks.tsv _talks/
+# Usage: python3 kin.py kin.tsv
+#        python3 kin.py kin.csv
+#        python3 kin.py kin.tsv _kin/
 #
 # Uses the Python standard library (csv) so it has no external dependencies.
 
@@ -31,7 +31,7 @@ def html_escape(text):
 def main(input_file, output_dir=None):
     if output_dir is None:
         script_dir = os.path.dirname(os.path.abspath(__file__))
-        output_dir = os.path.join(script_dir, "..", "_talks")
+        output_dir = os.path.join(script_dir, "..", "_kin")
 
     os.makedirs(output_dir, exist_ok=True)
 
@@ -59,12 +59,12 @@ def main(input_file, output_dir=None):
 
             md = "---\n"
             md += "title: \"" + title + "\"\n"
-            md += "collection: talks\n"
+            md += "collection: kin\n"
             if len(talk_type) > 3:
                 md += 'type: "' + talk_type + '"\n'
             else:
                 md += 'type: "Talk"\n'
-            md += "permalink: /talks/" + date + "-" + url_slug + "\n"
+            md += "permalink: /kin/" + date + "-" + url_slug + "\n"
             if venue:
                 md += 'venue: "' + venue + '"\n'
             md += "date: " + date + "\n"
@@ -84,7 +84,7 @@ def main(input_file, output_dir=None):
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Usage: python3 talks.py <input_file> [output_dir]")
+        print("Usage: python3 kin.py <input_file> [output_dir]")
         sys.exit(1)
     input_file = sys.argv[1]
     output_dir = sys.argv[2] if len(sys.argv) > 2 else None

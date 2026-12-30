@@ -12,3 +12,8 @@ end
 
 gem 'kramdown', '>= 2.5'
 gem 'kramdown-parser-gfm'
+
+gem "webrick", ">= 1.9"
+gem "csv", ">= 3.4"
+
+gem "tzinfo-data", ">= 1.2026"

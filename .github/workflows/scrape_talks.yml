@@ -3,8 +3,8 @@ name: Scrape Talk Locations
 on:
   push:
     paths:
-      - 'talks/**'
-      - '_talks/**'
+      - 'kin/**'
+      - '_kin/**'
       - 'talkmap.ipynb'
 
 jobs:
