@@ -12,15 +12,14 @@
   }
 
   body {
-  padding-top: 0 !important;
-  margin-top: 0 !important;
-}
-
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
 </style>
 
 <div class="masthead">
   
-  <div id="worksofkin-banner" class="wok-banner"></div>
+  <div id="worksofkin-banner" class="wok-banner edge-to-edge-banner"></div>
   
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
@@ -57,17 +56,16 @@
 
     banner.innerHTML = `<div class="banner-track"><span>${word}</span></div>`;
     const track = banner.firstElementChild;
-    const wordWidth = track.firstElementChild.offsetWidth;
+    const wordWidth = track.firstElementChild.offsetWidth || 80;
     const availableWidth = document.documentElement.clientWidth;
 
     const count = Math.max(2, Math.ceil((availableWidth + minGap) / (wordWidth + minGap)) + 1);
     const singleSet = Array(count).fill(`<span>${word}</span>`).join('');
     
-    // Doubles the set so the second half seamlessly replaces the first half
     track.innerHTML = singleSet + singleSet;
   }
 
+  fillBanner();
   window.addEventListener('DOMContentLoaded', fillBanner);
   window.addEventListener('resize', fillBanner);
 </script>
-
