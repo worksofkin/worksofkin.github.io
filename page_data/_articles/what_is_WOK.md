@@ -4,7 +4,7 @@ title: "what is WORKSOFKIN?"
 code_name: "what is WOK?"
 collection: articles
 permalink: /articles/my-article
-date: 11-1-2020
+date: 1-1-2027
 
 kin: 
   - KINDEX000
