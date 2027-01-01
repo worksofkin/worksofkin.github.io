@@ -11,15 +11,15 @@ kin:
 
 link1:
   url: "https://soundcloud.com/cloudworks111"
-  name: Soundcloud Profile
+  name: soundcloud
 
 link2: 
   url: "https://www.instagram.com/panicworks/"
-  name: Instagram Profile
+  name: insta
 
 link3:
   url: "https://panicworks.bandcamp.com/"
-  name: Bandcamp Profile
+  name: bandcamp
 ---
 
 well... what's a WOK anyway????
