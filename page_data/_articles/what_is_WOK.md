@@ -4,7 +4,7 @@ title: "what is WORKSOFKIN?"
 code_name: "what is WOK?"
 collection: articles
 permalink: /articles/my-article
-date: 11-1-202
+date: 11-1-2020
 
 kin: 
   - KINDEX000
@@ -22,11 +22,21 @@ link3:
   name: Bandcamp Profile
 ---
 
-What is WOK?
+well... what's a WOK anyway????
 
 ---
 
-test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test 
+founded by me (panicworks) on the first of january, 2027.
+
+there are a lot of people doing a lot of cool things, and not enough people talking about them.
+
+unless you have like 10,000 followers or more or whatever.
+
+worksofkin is a celebration of our kin.
+
+i hope to add all of you into the KINDEX someday!
+
+my links:
 
 [instagram]({{ page.link2.url }})
 [bandcamp]({{ page.link3.url }})
