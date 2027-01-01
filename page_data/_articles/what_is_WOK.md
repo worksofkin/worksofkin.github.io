@@ -18,7 +18,7 @@ link2:
   name: Instagram Profile
 
 link3:
-  url: "panicworks.bandcamp.com"
+  url: "https://panicworks.bandcamp.com/"
   name: Bandcamp Profile
 ---
 
