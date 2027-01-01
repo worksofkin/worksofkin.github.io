@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "Test Article 1"
-code_name: "INTRO 2"
+code_name: "INTRO 1"
 collection: articles
 permalink: /articles/my-article
 date: 12-5-2026
