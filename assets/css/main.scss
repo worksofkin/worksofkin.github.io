@@ -136,11 +136,15 @@ a:visited:hover {
 }
 
 .page__footer {
+  position: sticky !important;
+  bottom: 0;
+  z-index: 20;
   float: none !important;
   clear: both;
   width: 100%;
   margin-top: auto !important;
   padding-top: 0;
+  background-color: var(--global-bg-color, #000000);
 }
 
 .page__footer footer {
