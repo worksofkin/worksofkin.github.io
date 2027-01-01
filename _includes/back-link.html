@@ -1,0 +1,7 @@
+{% if page.collection == 'articles' %}
+  <p><a href="{{ '/articles/' | relative_url }}">&larr; Back to Articles</a></p>
+{% elsif page.collection == 'kin' %}
+  <p><a href="{{ '/kin/' | relative_url }}">&larr; Back to Kin</a></p>
+{% elsif page.url == '/articles/' or page.url == '/kin/' %}
+  <p><a href="{{ '/' | relative_url }}">&larr; Back to Main</a></p>
+{% endif %}

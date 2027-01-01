@@ -148,6 +148,7 @@ collections:
     permalink: /:collection/:path/
   articles:
     output: true
+    classes: wide
     permalink: /:collection/:path/
 
 # Defaults
@@ -157,7 +158,7 @@ defaults:
       type: posts
     values:
       layout: single
-      author_profile: true
+      author_profile: false
       read_time: true
       comments: true
       share: true
@@ -167,20 +168,20 @@ defaults:
       type: pages
     values:
       layout: single
-      author_profile: true
+      author_profile: false
   - scope:
       path: ""
       type: kin
     values:
       layout: talk
-      author_profile: true
+      author_profile: false
       share: true
   - scope:
       path: ""
       type: articles
     values:
       layout: single
-      author_profile: true
+      author_profile: false
       share: true
 
 # Sass/SCSS (Merged into one single block)

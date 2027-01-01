@@ -1,8 +1,8 @@
 ---
-title: "test2"
+title: "kin 1"
 collection: kin
 type: "artist"
-permalink: /kin/kin_sample
+permalink: /kin/kin_1
 venue: 
 date: 2014-02-01
 location:

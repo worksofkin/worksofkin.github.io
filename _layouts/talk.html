@@ -31,9 +31,9 @@ layout: default
            
           {% endif %}
         {% if page.modified %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i>Date:</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
+          <p class="page__date"><strong><i  aria-hidden="true"></i>Added to Kin Dex:</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
         {% elsif page.date %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i>Date:</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time></p>
+          <p class="page__date"><strong><i aria-hidden="true"></i>Added to Kin Dex:</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time></p>
         {% endif %}
         {% if page.talk_type %}<p>{{page.talk_type}} at {{ page.venue }},  {{page.location}} {% endif %}
 
@@ -76,3 +76,24 @@ layout: default
     </div>
   {% endif %}
 </div>
+
+      <section class="page__content" itemprop="text">
+
+        {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
+
+        {% assign credited_articles = site.articles | where_exp: "article", "article.kin contains page.slug" %}
+        {% if credited_articles.size > 0 %}
+          <h3>Featured In</h3>
+          <ul>
+            {% for article in credited_articles %}
+              <li>
+                <a href="{{ article.url }}">{{ article.title }}</a>
+                {% if article.link1 %} — <a href="{{ article.link1 }}">Link 1</a>{% endif %}
+                {% if article.link2 %} — <a href="{{ article.link2 }}">Link 2</a>{% endif %}
+                {% if article.link3 %} — <a href="{{ article.link3 }}">Link 3</a>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </section>
+

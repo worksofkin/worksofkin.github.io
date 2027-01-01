@@ -5,6 +5,12 @@ layout: compress
 {% include base_path %}
 
 <!doctype html>
+</html>
+    <div class="initial-content">
+      {% include back-link.html %}
+
+    </div>
+
 <html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
   <head>
     {% include head.html %}
@@ -15,7 +21,6 @@ layout: compress
 
     {% include browser-upgrade.html %}
     {% include masthead.html %}
-
     {{ content }}
 
     <div class="page__footer">
@@ -28,4 +33,3 @@ layout: compress
     {% include scripts.html %}
 
   </body>
-</html>

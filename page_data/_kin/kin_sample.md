@@ -1,10 +1,10 @@
 ---
-title: "test1"
+title: "kin 2"
 collection: kin
 type: "artist"
-permalink: /kin/kin_sample
+permalink: /kin/kin_2
 venue: 
-date: 2014-02-01
+date: 2014-02-15
 location:
 header:
   teaser: kin-photos/kin-default.png
