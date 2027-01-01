@@ -1,6 +1,7 @@
 ---
 permalink: /
-title: "welcome to worksofkin."
+layout: single
+title: " welcome to worksofkin."
 author_profile: true
 redirect_from: 
   - /about/

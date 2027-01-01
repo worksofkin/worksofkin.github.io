@@ -13,8 +13,11 @@ main:
   - title: "main"
     url:   
 
-  - title: "kin"
+  - title: "kindex"
     url: /kin/    
 
   - title: "articles"
-    url: /articles/     
+    url: /articles/
+
+  - title: "shop"
+    url: /shop/          

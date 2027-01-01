@@ -1,11 +1,32 @@
 {% include base_path %}
+
+<style>
+  .wok-banner {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    padding: 4px 12px;
+    box-sizing: border-box;
+  }
+
+  body {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+</style>
+
 <div class="masthead">
+  
+  <div id="worksofkin-banner" class="wok-banner"></div>
+  
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
       <nav id="site-nav" class="greedy-nav">
         <ul class="visible-links">
           <li class="masthead__menu-item masthead__menu-item--lg persist {% if page.url == '/' or page.url == '/index.html' %}selected{% endif %}">
-
           </li>
           {% for link in site.data.navigation.main %}
             {% if link.url contains 'http' %}
@@ -17,7 +38,7 @@
               <a href="{{ domain }}{{ link.url }}">{{ link.title }}</a>
             </li>
           {% endfor %}
-          <li id="theme-toggle" class="masthead__menu-item persist tail">
+          <li id="theme-toggle" class="masthead__menu-item persist tail"></li>
         </ul>
        
         <ul class="hidden-links hidden"></ul>
@@ -25,3 +46,28 @@
     </div>
   </div>
 </div>
+
+<script>
+  function fillBanner() {
+    const banner = document.getElementById('worksofkin-banner');
+    if (!banner) return;
+
+    const word = 'worksofkin';
+    const minGap = 32;
+
+    banner.innerHTML = `<div class="banner-track"><span>${word}</span></div>`;
+    const track = banner.firstElementChild;
+    const wordWidth = track.firstElementChild.offsetWidth;
+    const availableWidth = document.documentElement.clientWidth;
+
+    const count = Math.max(2, Math.ceil((availableWidth + minGap) / (wordWidth + minGap)) + 1);
+    const singleSet = Array(count).fill(`<span>${word}</span>`).join('');
+    
+    // Doubles the set so the second half seamlessly replaces the first half
+    track.innerHTML = singleSet + singleSet;
+  }
+
+  window.addEventListener('DOMContentLoaded', fillBanner);
+  window.addEventListener('resize', fillBanner);
+</script>
+

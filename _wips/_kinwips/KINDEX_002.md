@@ -2,7 +2,7 @@
 title: "kin 2"
 collection: kin
 type: "artist"
-permalink: /kin/kin_2
+permalink: /kin/KINDEX_002
 venue: 
 date: 2014-02-15
 location:

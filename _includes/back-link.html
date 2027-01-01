@@ -1,7 +1,12 @@
-{% if page.collection == 'articles' %}
-  <p><a href="{{ '/articles/' | relative_url }}">&larr; Back to Articles</a></p>
-{% elsif page.collection == 'kin' %}
-  <p><a href="{{ '/kin/' | relative_url }}">&larr; Back to Kin</a></p>
-{% elsif page.url == '/articles/' or page.url == '/kin/' %}
-  <p><a href="{{ '/' | relative_url }}">&larr; Back to Main</a></p>
+{% if page.url != '/' %}
+  {% if page.collection and page.collection != 'pages' %}
+    {% assign back_url = '/' | append: page.collection | append: '/' %}
+    {% assign back_label = page.collection | capitalize %}
+    {% if page.collection == 'kin' %}{% assign back_label = 'Kin Dex' %}{% endif %}
+  {% else %}
+    {% assign back_url = '/' %}
+    {% assign back_label = 'Main' %}
+  {% endif %}
+
+  <p><a href="{{ back_url | relative_url }}">&larr; Back to {{ back_label }}</a></p>
 {% endif %}

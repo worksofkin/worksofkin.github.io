@@ -23,39 +23,35 @@ layout: default
     {% if page.date %}<meta itemprop="datePublished" content="{{ page.date | date_to_xmlschema }}">{% endif %}
     {% if page.modified %}<meta itemprop="dateModified" content="{{ page.modified | date_to_xmlschema }}">{% endif %}
 
-    <div class="page__inner-wrap">
-      {% unless page.header.overlay_color or page.header.overlay_image %}
-        <header>
-          {% if page.title %}<h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
-          {% if page.read_time %}
-           
-          {% endif %}
-        {% if page.modified %}
-          <p class="page__date"><strong><i  aria-hidden="true"></i>Added to Kin Dex:</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
-        {% elsif page.date %}
-          <p class="page__date"><strong><i aria-hidden="true"></i>Added to Kin Dex:</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time></p>
+        <div class="page__inner-wrap">
+      <div class="kin-layout-wrapper">
+        <div class="kin-main-column">
+          {% unless page.header.overlay_color or page.header.overlay_image %}
+            <header>
+              {% if page.title %}<h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
+              {% if page.modified %}
+                <p class="page__date"><strong><i aria-hidden="true"></i>Added on:</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%Y-%m-%d" }}</time></p>
+              {% elsif page.date %}
+                <p class="page__date"><strong><i aria-hidden="true"></i>Added on:</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time></p>
+              {% endif %}
+              {% if page.talk_type %}<p>{{page.talk_type}} at {{ page.venue }}, {{page.location}}</p>{% endif %}
+            </header>
+          {% endunless %}
+
+          <section class="page__content" itemprop="text">
+            {{ content }}
+            {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
+          </section>
+        </div>
+
+      {% if page.header.teaser %}
+          <div class="kin-profile-image {{ page.kin-type | default: 'kin-med' }}" onclick="this.classList.remove('spinning'); void this.offsetWidth; this.classList.add('spinning');">
+            <img src="{{ base_path }}/images/{{ page.header.teaser }}" alt="{{ page.title | strip_html }}">
+          </div>
         {% endif %}
-        {% if page.talk_type %}<p>{{page.talk_type}} at {{ page.venue }},  {{page.location}} {% endif %}
 
-        </header>
-      {% endunless %}
+      </div>
 
-      <section class="page__content" itemprop="text">
-        {{ content }}
-        {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
-      </section>
-
-      <footer class="page__meta">
-        {% if site.data.ui-text[site.locale].meta_label %}
-          <h4 class="page__meta-title">{{ site.data.ui-text[site.locale].meta_label }}</h4>
-        {% endif %}
-        {% include page__taxonomy.html %}
-      </footer>
-
-      {% if page.share %}{% include social-share.html %}{% endif %}
-
-      {% include post_pagination.html %}
-    </div>
 
     {% if site.comments.provider and page.comments %}
       {% include comments.html %}
@@ -82,18 +78,19 @@ layout: default
         {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
 
         {% assign credited_articles = site.articles | where_exp: "article", "article.kin contains page.slug" %}
-        {% if credited_articles.size > 0 %}
-          <h3>Featured In</h3>
-          <ul>
-            {% for article in credited_articles %}
-              <li>
-                <a href="{{ article.url }}">{{ article.title }}</a>
-                {% if article.link1 %} — <a href="{{ article.link1 }}">Link 1</a>{% endif %}
-                {% if article.link2 %} — <a href="{{ article.link2 }}">Link 2</a>{% endif %}
-                {% if article.link3 %} — <a href="{{ article.link3 }}">Link 3</a>{% endif %}
-              </li>
-            {% endfor %}
-          </ul>
-        {% endif %}
+{% if credited_articles.size > 0 %}
+  <h3>Featured In</h3>
+  <ul>
+    {% for article in credited_articles %}
+      <li>
+        <a href="{{ article.url }}">{{ article.title }}</a>
+        {% if article.link1.url %} — <a href="{{ article.link1.url }}">{{ article.link1.name | default: "Link 1" }}</a>{% endif %}
+        {% if article.link2.url %} — <a href="{{ article.link2.url }}">{{ article.link2.name | default: "Link 2" }}</a>{% endif %}
+        {% if article.link3.url %} — <a href="{{ article.link3.url }}">{{ article.link3.name | default: "Link 3" }}</a>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
       </section>
 
