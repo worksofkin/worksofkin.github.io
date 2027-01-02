@@ -32,6 +32,48 @@ layout: compress
 
     {% include scripts.html %}
 
+
+<div id="kin-lightbox" class="kin-lightbox" aria-hidden="true">
+  <button type="button" class="kin-lightbox-close" aria-label="Close full size image">&times;</button>
+  <img id="kin-lightbox-img" src="" alt="">
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const lightbox = document.getElementById("kin-lightbox");
+  const lightboxImg = document.getElementById("kin-lightbox-img");
+  const profileImages = document.querySelectorAll(".kin-profile-image img");
+
+  if (!lightbox || !lightboxImg || profileImages.length === 0) return;
+
+  function closeLightbox() {
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  profileImages.forEach(function (img) {
+    img.addEventListener("click", function (e) {
+      e.stopPropagation();
+      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.alt = img.alt || "";
+      lightbox.classList.add("is-open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    });
+  });
+
+  lightbox.addEventListener("click", closeLightbox);
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && lightbox.classList.contains("is-open")) {
+      closeLightbox();
+    }
+  });
+});
+</script>
+
+
   </body>
 
 </html>

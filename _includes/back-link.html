@@ -2,11 +2,13 @@
   {% if page.collection and page.collection != 'pages' %}
     {% assign back_url = '/' | append: page.collection | append: '/' %}
     {% assign back_label = page.collection | capitalize %}
-    {% if page.collection == 'kin' %}{% assign back_label = 'Kin Dex' %}{% endif %}
+    {% if page.collection == 'kin' %}{% assign back_label = 'KINDEX' %}{% endif %}
+    {% assign anchor = page.slug | slugify | prepend: '#' %}
   {% else %}
     {% assign back_url = '/' %}
     {% assign back_label = 'Main' %}
+    {% assign anchor = '' %}
   {% endif %}
 
-  <p><a href="{{ back_url | relative_url }}">&larr; Back to {{ back_label }}</a></p>
+  <p><a href="{{ back_url | relative_url }}{{ anchor }}">&larr; back to {{ back_label }}</a></p>
 {% endif %}

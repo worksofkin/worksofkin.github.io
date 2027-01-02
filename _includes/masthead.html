@@ -9,6 +9,14 @@
     overflow: hidden;
     padding: 4px 12px;
     box-sizing: border-box;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.1s ease;
+  }
+
+  .wok-banner:active {
+    color: #44ff92 !important;
   }
 
   body {
@@ -17,9 +25,10 @@
   }
 </style>
 
+
 <div class="masthead">
   
-  <div id="worksofkin-banner" class="wok-banner edge-to-edge-banner"></div>
+  <div id="worksofkin-banner" class="wok-banner edge-to-edge-banner" title="Tap to change scroll speed"></div>
   
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
@@ -47,25 +56,52 @@
 </div>
 
 <script>
-  function fillBanner() {
-    const banner = document.getElementById('worksofkin-banner');
-    if (!banner) return;
+  (function () {
+    const durations = new Array(160, 220, 290, 350, 420, 60, 110);
+    let currentIndex = 0;
 
-    const word = 'worksofkin';
-    const minGap = 32;
+    function applyBannerSpeed() {
+      const banner = document.getElementById('worksofkin-banner');
+      if (!banner) return;
+      const track = banner.querySelector('.banner-track');
+      if (!track) return;
 
-    banner.innerHTML = `<div class="banner-track"><span>${word}</span></div>`;
-    const track = banner.firstElementChild;
-    const wordWidth = track.firstElementChild.offsetWidth || 80;
-    const availableWidth = document.documentElement.clientWidth;
+      const targetDuration = durations.at(currentIndex);
+      const animations = track.getAnimations();
+      if (animations.length > 0) {
+        animations.at(0).playbackRate = 200 / targetDuration;
+      }
+    }
 
-    const count = Math.max(2, Math.ceil((availableWidth + minGap) / (wordWidth + minGap)) + 1);
-    const singleSet = Array(count).fill(`<span>${word}</span>`).join('');
-    
-    track.innerHTML = singleSet + singleSet;
-  }
+    function fillBanner() {
+      const banner = document.getElementById('worksofkin-banner');
+      if (!banner) return;
 
-  fillBanner();
-  window.addEventListener('DOMContentLoaded', fillBanner);
-  window.addEventListener('resize', fillBanner);
+      const word = 'worksofkin';
+      const minGap = 32;
+
+      banner.innerHTML = `<div class="banner-track"><span>${word}</span></div>`;
+      const track = banner.firstElementChild;
+      const wordWidth = track.firstElementChild.offsetWidth || 80;
+      const availableWidth = document.documentElement.clientWidth;
+
+      const count = Math.max(2, Math.ceil((availableWidth + minGap) / (wordWidth + minGap)) + 1);
+      const singleSet = Array(count).fill(`<span>${word}</span>`).join('');
+      
+      track.innerHTML = singleSet + singleSet;
+      applyBannerSpeed();
+    }
+
+    const bannerEl = document.getElementById('worksofkin-banner');
+    if (bannerEl) {
+      bannerEl.addEventListener('click', function () {
+        currentIndex = (currentIndex + 1) % durations.length;
+        applyBannerSpeed();
+      });
+    }
+
+    fillBanner();
+    window.addEventListener('resize', fillBanner);
+  })();
 </script>
+
