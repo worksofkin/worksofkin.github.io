@@ -1,9 +1,8 @@
 ---
 title: "KINDEX000: PANICWORKS"
 collection: kin
-type: "artist"
+type: [visual, audio]
 permalink: /kin/KINDEX000
-venue: 
 date: 2027-01-01
 kin-type: kin-fast
 header:

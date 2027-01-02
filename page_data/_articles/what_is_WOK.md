@@ -3,8 +3,10 @@ layout: single
 title: "what is WORKSOFKIN?"
 code_name: "what is WOK?"
 collection: articles
+type: [audio, visual]
 permalink: /articles/my-article
 date: 1-1-2027
+
 
 kin: 
   - KINDEX000
@@ -25,6 +27,11 @@ link3:
 well... what's a WOK anyway????
 
 ---
+<figure style="display: block !important; margin: 1.5em auto; text-align: center;">
+  <img src="\images\og-image.png" alt="" style="display: block !important; width: 50%; max-width: 100%; height: auto; margin: 0 auto !important;">
+  <figcaption style="display: block !important; font-size: 0.85em; color: #aaaaaa; margin-top: 0.5em; font-style: italic; text-align: center;"></figcaption>
+</figure>
+
 
 founded by me (panicworks) on the first of january, 2027.
 

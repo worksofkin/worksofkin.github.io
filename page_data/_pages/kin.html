@@ -1,17 +1,60 @@
 ---
 layout: splash
-title: 
+title: kin (kɪn) - plural noun
 permalink: /kin/
 author_profile: true
 ---
 
-<p style="margin-bottom: 2rem;"><h1>kin (kɪn) - plural noun</h1>
-Your kin are your relatives.
+<p style="margin-bottom: 2rem;">
+  <h1>kin (kɪn) - plural noun</h1>
+  your kin are your relatives.
 </p>
 
-<div class="grid__wrapper">
-  {% for post in site.kin reversed %}
-    {% include archive-image-only.html %}
+{% assign raw_types = site.kin | map: "type" | compact | flatten | uniq | sort %}
+
+<div id="kin-filters" style="margin-bottom: 1.5rem;">
+  <button class="filter-btn active" onclick="filterKinType('', this)">all</button>
+  {% for kt in raw_types %}
+    <button class="filter-btn" onclick="filterKinType('{{ kt | strip | downcase }}', this)">{{ kt }}</button>
   {% endfor %}
 </div>
 
+<div class="grid__wrapper" id="kin-grid">
+  {% for post in site.kin reversed %}
+    <div class="kin-item" data-type='{{ post.type | jsonify | downcase }}'>
+      {% include archive-image-only.html %}
+    </div>
+  {% endfor %}
+</div>
+
+<script>
+function filterKinType(selectedType, btn) {
+  document.querySelectorAll('#kin-filters .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  document.querySelectorAll('#kin-grid .kin-item').forEach(item => {
+    const raw = item.getAttribute('data-type') || '';
+    item.style.display = (!selectedType || raw.includes(selectedType.toLowerCase())) ? '' : 'none';
+  });
+}
+</script>
+
+<style>
+  #kin-filters .filter-btn {
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: 0.9em;
+    border: 1px solid #333;
+    padding: 4px 12px;
+    margin-right: 6px;
+    cursor: pointer;
+    transition: 0.2s ease;
+  }
+
+  #kin-filters .filter-btn:hover,
+  #kin-filters .filter-btn.active {
+    border-color: #d9534f;
+    color: #d9534f;
+  }
+</style>

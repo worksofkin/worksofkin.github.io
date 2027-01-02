@@ -270,3 +270,19 @@ a:visited:hover {
     width: 110px;
   }
 }
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+[id] {
+  scroll-margin-top: 80px; /* Adjust to match your header's height */
+}
+
+.page__content img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
