@@ -217,10 +217,6 @@ a:visited:active {
   background: rgba(0, 0, 0, 0.55);
 }
 
-
-/* ==========================================================================
-   5. Single Kin Profile Layout & Spin Animations/* ==
-   ========================================================================== */
 /* ==========================================================================
    5. Single Kin Profile Layout & Spin Animations
    ========================================================================== */
@@ -281,16 +277,6 @@ a:visited:active {
   }
 }
 
-@media (max-width: 600px) {
-  .kin-header-row {
-    gap: 1rem;
-  }
-
-  .kin-profile-image {
-    width: 110px;
-  }
-}
-
 @keyframes kin-spin {
   from {
     transform: rotate(0deg);
@@ -312,23 +298,12 @@ a:visited:active {
   animation: kin-spin 0.25s ease-in-out;
 }
 
-@media (max-width: 600px) {
-  .kin-layout-wrapper {
-    gap: 1rem;
-  }
-
-  .kin-profile-image {
-    width: 110px;
-  }
-}
-
-
 html {
   scroll-behavior: smooth;
 }
 
 [id] {
-  scroll-margin-top: 80px; /* Adjust to match your header's height */
+  scroll-margin-top: 80px;
 }
 
 .page__content img {
@@ -336,7 +311,6 @@ html {
   height: auto;
   display: block;
 }
-
 
 /* ==========================================================================
    6. Full-Size Image Lightbox

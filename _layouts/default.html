@@ -39,37 +39,37 @@ layout: compress
 </div>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const lightbox = document.getElementById("kin-lightbox");
-  const lightboxImg = document.getElementById("kin-lightbox-img");
-  const profileImages = document.querySelectorAll(".kin-profile-image img");
+document.addEventListener("click", function (e) {
+  var lightbox = document.getElementById("kin-lightbox");
+  var lightboxImg = document.getElementById("kin-lightbox-img");
+  if (!lightbox || !lightboxImg) { return; }
 
-  if (!lightbox || !lightboxImg || profileImages.length === 0) return;
+  var img = e.target.closest(".kin-profile-image img");
+  if (img) {
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt || "";
+    lightbox.classList.add("is-open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    return;
+  }
 
-  function closeLightbox() {
+  if (lightbox.classList.contains("is-open")) {
     lightbox.classList.remove("is-open");
     lightbox.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
   }
+});
 
-  profileImages.forEach(function (img) {
-    img.addEventListener("click", function (e) {
-      e.stopPropagation();
-      lightboxImg.src = img.currentSrc || img.src;
-      lightboxImg.alt = img.alt || "";
-      lightbox.classList.add("is-open");
-      lightbox.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-    });
-  });
-
-  lightbox.addEventListener("click", closeLightbox);
-
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && lightbox.classList.contains("is-open")) {
-      closeLightbox();
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") {
+    var lightbox = document.getElementById("kin-lightbox");
+    if (lightbox && lightbox.classList.contains("is-open")) {
+      lightbox.classList.remove("is-open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
     }
-  });
+  }
 });
 </script>
 
